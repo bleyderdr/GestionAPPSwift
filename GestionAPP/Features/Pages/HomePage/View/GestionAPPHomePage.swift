@@ -11,50 +11,53 @@ import SwiftUI
 import SwiftData
 
 struct GestionAPPHomePage: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
-
+    
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
-                }
-                .onDelete(perform: deleteItems)
+        
+        ScrollView(.vertical ,showsIndicators: false) {
+            VStack(alignment: .leading,spacing: ASSpacing.large) {
+                
+                WelcomeHeader()
+                BalanceCardView()
+                CashFlowView()
             }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-            }
-        } detail: {
-            Text("Select an item")
+            
+            .padding()
         }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
-            }
-        }
+        .background(Color.grey250)
+        
     }
 }
 
+private struct WelcomeHeader: View {
+    
+    @State private var nombre = "Bladimir"
+    
+    var body: some View {
+        HStack(alignment: .top){
+            VStack(alignment: .leading) {
+                Text("¡Hola,\(nombre)!")
+                    .font(.h3Medium)
+                    .padding(.bottom ,1)
+                Text("Resumen de tus finanzas")
+                    .padding(.vertical, 1)
+                    .font(.mediumMedium)
+                    .foregroundStyle(Color.grey700)
+                
+            }
+            
+            Spacer()
+            VStack {
+                Image(systemName: "bell")
+                    .resizable()
+                    .frame(width: 20, height: 22)
+            }
+            .padding(8)
+        }
+        
+    }
+}
 
+#Preview {
+    GestionAPPHomePage()
+}

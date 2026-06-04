@@ -6,13 +6,33 @@
 //
 
 import SwiftUI
+import SwiftData
 
-struct RegisterModel: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-    }
+enum MovementType {
+    case income
+    case expense
 }
 
-#Preview {
-    RegisterModel()
+enum Category: String, Codable {
+    case food
+    case transport
+    case entertainment
+    case shopping
 }
+
+//@Model
+//class RegisterModel {
+//    var concept: String
+//    var value: Double
+//    var fecha: Date
+//    var type: MovementType
+//    var category: Category
+//    
+//    init(concept: String, value: Double, fecha: Date, type: MovementType, category: Category) {
+//        self.concept = concept
+//        self.value = value
+//        self.fecha = fecha
+//        self.type = type
+//        self.category = category
+//    }
+//}

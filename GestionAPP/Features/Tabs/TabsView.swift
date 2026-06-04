@@ -9,10 +9,55 @@ import SwiftUI
 
 struct TabsView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack {
+            TabView {
+                
+                ZStack(alignment: .bottomTrailing) {
+                    GestionAPPHomePage()
+                    
+                    NavigationLink {
+                        NewMovementView()
+                    } label: {
+                        Image(systemName: "plus")
+                            .font(.h1Bold)
+                            .foregroundStyle(Color.white)
+                            .frame(width: 65, height: 65)
+                            .background(Color.blue)
+                            .clipShape(Circle())
+                            .shadow(radius: 5)
+                    }
+                    .padding(.trailing, 20)
+                    .padding(.bottom, 20)
+                }
+                .tabItem {
+                    VStack {
+                        Image(systemName: "house.fill")
+                            .background(Color.white)
+                        Text("Inicio")
+                            .font(.extraSmallRegular)
+                    }
+                }
+                StatisticsPageView()
+                    .tabItem {
+                        VStack {
+                            Image(systemName: "chart.bar.xaxis")
+                            
+                            Text("Estadisticas")
+                                .font(.extraSmallRegular)
+                        }
+                    }
+                SettingsPageView()
+                    .tabItem {
+                        VStack {
+                            
+                            Image(systemName: "gearshape.fill")
+                            Text("Ajustes")
+                                .font(.extraSmallRegular)
+                        }
+                    }
+            }
+        }
     }
 }
 
-#Preview {
-    TabsView()
-}
+

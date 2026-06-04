@@ -30,5 +30,6 @@ extension Color {
     static let grey800: Color = Color(hex: "#424242")
     static let brownColor = Color(hex: "#530811")
     static let blueColor = Color(hex: "#266EF1")
+    static let greenColor = Color(hex: "#3DBE6E")
 }
 
