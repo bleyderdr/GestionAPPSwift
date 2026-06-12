@@ -29,6 +29,7 @@ struct GestionAPPHomePage: View {
     }
 }
 
+
 private struct WelcomeHeader: View {
     
     @State private var nombre = "Bladimir"

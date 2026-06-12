@@ -6,11 +6,33 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct BalanceCardView: View {
-    @State var balance: Int = 1250000
-    @State var ingreso: Int = 2000000
-    @State var gasto: Int = 750000
+    
+    // 1. Obtenemos TODOS los movimientos (1 sola consulta es más rápida)
+        @Query var allMovements: [MovementModel]
+        
+        // 2. Filtramos usando arreglos normales de Swift (A prueba de fallos)
+        var ingresos: [MovementModel] {
+            allMovements.filter { $0.type == .income }
+        }
+        
+        var gastos: [MovementModel] {
+            allMovements.filter { $0.type == .expense }
+        }
+
+        var totalIngresos: Double {
+            ingresos.reduce(0) { $0 + ($1.value ?? 0) }
+        }
+
+        var totalGastos: Double {
+            gastos.reduce(0) { $0 + ($1.value ?? 0) }
+        }
+
+        var balance: Double {
+            totalIngresos - totalGastos
+        }
     
     var body: some View {
         VStack(spacing: 0) {
@@ -19,7 +41,7 @@ struct BalanceCardView: View {
                     Text("Saldo Total")
                         .font(.h4SemiBold)
                         .foregroundStyle(Color.white)
-                    Text("$\(balance)")
+                    Text(balance , format: .currency(code: "COP"))
                         .font(.h2Bold)
                         .foregroundStyle(Color.white)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -46,7 +68,7 @@ struct BalanceCardView: View {
                     Text("Ingresos")
                         .foregroundStyle(Color.grey600)
                     
-                    Text("\(ingreso)")
+                    Text(totalIngresos, format: .currency(code: "COP"))
                         .font(.h4Bold)
                         .foregroundStyle(Color.green)
                     
@@ -55,6 +77,7 @@ struct BalanceCardView: View {
                 
                 
                 Spacer()
+                
                 Divider()
                     .frame(height: 50)
                 Spacer()
@@ -63,7 +86,7 @@ struct BalanceCardView: View {
                     Text("Gastos")
                         .foregroundStyle(Color.grey600)
                     
-                    Text("\(gasto)")
+                    Text(totalGastos, format: .currency(code: "COP"))
                         .font(.h4Bold)
                         .foregroundStyle(Color.red)
                         
@@ -81,6 +104,7 @@ struct BalanceCardView: View {
         }
         .clipShape(RoundedRectangle(cornerRadius: ASSpacing.medium))
     }
+        
         
 }
 

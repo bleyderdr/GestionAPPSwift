@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct TabsView: View {
+    
+    
+    
     var body: some View {
         NavigationStack {
             TabView {
@@ -19,7 +22,7 @@ struct TabsView: View {
                         NewMovementView()
                     } label: {
                         Image(systemName: "plus")
-                            .font(.h1Bold)
+                            .font(.h1Regular)
                             .foregroundStyle(Color.white)
                             .frame(width: 65, height: 65)
                             .background(Color.blue)
@@ -28,6 +31,9 @@ struct TabsView: View {
                     }
                     .padding(.trailing, 20)
                     .padding(.bottom, 20)
+                    
+                    
+                    
                 }
                 .tabItem {
                     VStack {
@@ -37,6 +43,7 @@ struct TabsView: View {
                             .font(.extraSmallRegular)
                     }
                 }
+                
                 StatisticsPageView()
                     .tabItem {
                         VStack {

@@ -6,97 +6,101 @@
 //
 
 import SwiftUI
-//import SwiftData
+import SwiftData
 
 struct CashFlowView: View {
-    //    @Environment(\.modelContext) private var modelContext
-    //    @Query private var items: [Item]
     
-    //    var body: some View {
-    //
-    //}
+    @Query(sort: \MovementModel.date, order: .reverse) var movements: [MovementModel]
+    @State private var category: CategoryMovement = .other
+    
+    @Environment(\.modelContext) private var modelContext
     
     var body: some View {
-//        NavigationStack {
+        
+        VStack(spacing: 0) {
+            HStack {
+                Text("Movimeintos Recientes")
+                    .font(.h5Medium)
+                Spacer()
+                Text("Ver todos")
+                    .font(.smallMedium)
+                    .foregroundStyle(Color.blue)
+                    .underline()
+            }
+            .padding(.horizontal)
+            .padding(.bottom, ASSpacing.zero)
+            .padding(.top, 7)
             
-                VStack {
+            LazyVStack {
+                ForEach(movements) { movement in
                     HStack {
-                        Text("Movimeintos Recientes")
-                            .font(.h5Medium)
-                        Spacer()
-                        Text("Ver todos")
-                            .font(.smallMedium)
-                            .foregroundStyle(Color.blue)
-                            .underline()
+                    
+                            ForEachView(movement: movement)
+                        
                     }
-                    .padding(.horizontal)
-                    .padding(.bottom, 5)
-                    .padding(.top)
+//                    .swipeActions {
+//                        Button(role: .destructive) {
+//                            modelContext.delete(movement)
+//                        } label: {
+//                            Label("Eliminar", systemImage: "trash")
+//                        }
+//                    }
+                    .contextMenu {
+                            Button(role: .destructive) {
+                                modelContext.delete(movement)
+                            } label: {
+                                Label("Eliminar", systemImage: "trash")
+                            }
+                        }
+                    .padding(7)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.white)
+                    .clipShape(RoundedRectangle(cornerRadius: ASRadius.medium))
+                    
+                    
                 }
-//            ZStack(alignment: .bottomTrailing) {
-//                NavigationLink {
-//                    NewMovementView()
-//                } label: {
-//                    Image(systemName: "plus")
-//                        .font(.h1Bold)
-//                        .foregroundStyle(Color.white)
-//                        .frame(width: 65, height: 65)
-//                        .background(Color.blue)
-//                        .clipShape(Circle())
-//                        .shadow(radius: 5)
-//                }
-//                .padding(.trailing, 20)
-//                .padding(.bottom, 20)
-//            }
+                
+            }
+            .padding(.vertical)
+//            .frame(height: 100 + CGFloat(movements.count) * 100)
+            
         }
-        
-        
-        
-        //        NavigationSplitView {
-        //            List {
-        //                ForEach(items) { item in
-        //                    NavigationLink {
-        //                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-        //                    } label: {
-        //                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-        //                    }
-        //                }
-        //                .onDelete(perform: deleteItems)
-        //            }
-        //            .toolbar {
-        //                ToolbarItem(placement: .navigationBarTrailing) {
-        //                    EditButton()
-        //                }
-        //                ToolbarItem {
-        //                    Button(action: addItem) {
-        //                        Label("Add Item", systemImage: "plus")
-        //                    }
-        //                }
-        //            }
-        //        } detail: {
-        //            Text("Select an item")
-        //        }
-        //    }
-        //
-        //    private func addItem() {
-        //        withAnimation {
-        //            print("Ejecuntando")
-        //            let newItem = Item(timestamp: Date())
-        //            modelContext.insert(newItem)
-        //        }
-        //    }
-        //
-        //    private func deleteItems(offsets: IndexSet) {
-        //        withAnimation {
-        //            for index in offsets {
-        //                modelContext.delete(items[index])
-        //            }
-        //        }
-        //    }
-    
+    }
+//    private func deleteMovement(at offsets: IndexSet) {
+//        for index in offsets {
+//            modelContext.delete(movements[index])
+//        }
+//    }
+}
+
+private struct ForEachView: View {
+    let movement: MovementModel
+    var body: some View {
+        HStack{
+            Image(systemName: EstiloIcon.iconFor(movement.category))
+                .font(.system(size: 20))
+                .foregroundStyle(Color(EstiloIcon.colorFor(movement.category)))
+                .frame(width: 44, height: 44)
+                .background(Color.orange.opacity(0.15))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            
+            VStack(alignment: .leading, spacing: 0) {
+                Text(movement.concept)
+                Text(movement.category.rawValue)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            
+            Spacer()
+            VStack(alignment: .trailing){
+                Text("\(movement.type == .income ? "+" : "-")$\((movement.value ?? 0), specifier: "%.2f")")
+                    .foregroundStyle(movement.type == .income ? .green : .red)
+            }
+        }
+    }
 }
 
 #Preview {
     CashFlowView()
-//        .modelContainer(for: Item.self, inMemory: true)
+        .modelContainer(for: MovementModel.self, inMemory: true)
 }
